@@ -39,6 +39,10 @@ public class Main {
         int onesPlace = num % 10;
 
         String first = tens[tensPlace - 2];
+        if(onesPlace == 0){
+            return first;
+        }
+
         String second = firstNums(onesPlace);
 
         return first + second;
