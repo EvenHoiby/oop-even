@@ -6,20 +6,27 @@ public class Main {
 
         int userInput = scanner.nextInt();
 
-        if(userInput == 0) {
-            System.out.println("null");
-        }
-        else if(userInput < 10) {
-            System.out.println(firstNums(userInput));
-        }
-        else if(userInput < 20) {
-            System.out.println(secondNums(userInput));
-        }
-        else if(userInput < 100) {
-            System.out.println(thirdNums(userInput));
-        }
+        System.out.println(numberToText(userInput));
 
         scanner.close();
+    }
+
+    public static String numberToText(int num) {
+        if(num == 0) {
+            return "null";
+        }
+        else if(num < 10) {
+            return firstNums(num);
+        }
+        else if(num < 20) {
+            return secondNums(num);
+        }
+        else if(num < 100) {
+            return thirdNums(num);
+        }
+        else {
+            return "";
+        }
     }
 
     public static String firstNums(int num) {
