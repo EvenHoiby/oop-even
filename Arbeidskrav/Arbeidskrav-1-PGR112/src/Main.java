@@ -15,6 +15,9 @@ public class Main {
         else if(userInput < 20) {
             System.out.println(secondNums(userInput));
         }
+        else if(userInput < 100) {
+            System.out.println(thirdNums(userInput));
+        }
 
         scanner.close();
     }
@@ -28,5 +31,16 @@ public class Main {
         String[] tenThroughNineteen = {"ti", "elleve", "tolv", "tretten", "fjorten", "femten",
                 "seksten", "sytten", "atten", "nitten"};
         return tenThroughNineteen[num - 10];
+    }
+
+    public static String thirdNums(int num) {
+        String[] tens = {"tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"};
+        int tensPlace = num / 10;
+        int onesPlace = num % 10;
+
+        String first = tens[tensPlace - 2];
+        String second = firstNums(onesPlace);
+
+        return first + second;
     }
 }
