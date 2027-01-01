@@ -73,7 +73,7 @@ public class Main {
         return first + second;
     }
 
-    // Numbers 99 to 999
+    // Numbers 100 to 999
     public static String hundreds(int num) {
         int hundredPlace = num / 100;
         int tensAndOnes = num % 100;
@@ -92,7 +92,7 @@ public class Main {
         }
     }
 
-    // Numbers 999 to 999,999
+    // Numbers 1000 to 999,999
     public static String thousands(int num) {
         int thousandPlace = num / 1000;
         int hundredPlace = num % 1000;
