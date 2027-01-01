@@ -64,7 +64,14 @@ public class Main {
     public static String hundreds(int num) {
         int hundredPlace = num / 100;
         int tensAndOnes = num % 100;
-        if(tensAndOnes == 0) {
+
+        if(hundredPlace == 1 && tensAndOnes == 0) {
+            return "ett hundre";
+        }
+        else if(hundredPlace == 1) {
+            return "ett hundre og " + numberToText(tensAndOnes);
+        }
+        else if(tensAndOnes == 0) {
             return numberToText(hundredPlace) + " hundre";
         }
         else {
