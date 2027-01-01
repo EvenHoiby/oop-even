@@ -5,7 +5,7 @@ public class Main {
         // Scanner asks for a number
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Skriv ett helt tall: ");
+        System.out.print("Skriv ett tall (1 til 1 000 000): ");
         int userInput = scanner.nextInt();
 
         System.out.println(numberToText(userInput));
@@ -96,14 +96,20 @@ public class Main {
     public static String thousands(int num) {
         int thousandPlace = num / 1000;
         int hundredPlace = num % 1000;
+
+        String first = numberToText(thousandPlace);
+        if(thousandPlace == 1) {
+            first = "ett";
+        }
+
         if(hundredPlace == 0) {
-            return numberToText(thousandPlace) + " tusen";
+            return first + " tusen";
         }
         else if(hundredPlace < 100) {
-            return numberToText(thousandPlace) + " tusen og " + numberToText(hundredPlace);
+            return first + " tusen og " + numberToText(hundredPlace);
         }
         else {
-            return numberToText(thousandPlace) + " tusen " + numberToText(hundredPlace);
+            return first + " tusen " + numberToText(hundredPlace);
         }
     }
 }
