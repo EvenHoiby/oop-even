@@ -24,6 +24,9 @@ public class Main {
         else if(num < 100) {
             return thirdNums(num);
         }
+        else if(num < 1000) {
+            return hundreds(num);
+        }
         else {
             return "";
         }
@@ -53,5 +56,16 @@ public class Main {
         String second = firstNums(onesPlace);
 
         return first + second;
+    }
+
+    public static String hundreds(int num) {
+        int hundredPlace = num / 100;
+        int tensAndOnes = num - (hundredPlace * 100);
+        if(tensAndOnes == 0) {
+            return numberToText(hundredPlace) + " hundre";
+        }
+        else {
+            return numberToText(hundredPlace) + " hundre og " + numberToText(tensAndOnes);
+        }
     }
 }
