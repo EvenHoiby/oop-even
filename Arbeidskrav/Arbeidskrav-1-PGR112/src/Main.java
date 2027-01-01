@@ -5,7 +5,7 @@ public class Main {
         // Scanner asks for a number
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Skriv ett tall (1 til 1 000 000): ");
+        System.out.print("Skriv ett tall (0 til 1000000): ");
         int userInput = scanner.nextInt();
 
         System.out.println(numberToText(userInput));
@@ -78,17 +78,16 @@ public class Main {
         int hundredPlace = num / 100;
         int tensAndOnes = num % 100;
 
-        if(hundredPlace == 1 && tensAndOnes == 0) {
-            return "ett hundre";
+        String first = numberToText(hundredPlace);
+        if(hundredPlace == 1) {
+            first = "ett";
         }
-        else if(hundredPlace == 1) {
-            return "ett hundre og " + numberToText(tensAndOnes);
-        }
-        else if(tensAndOnes == 0) {
-            return numberToText(hundredPlace) + " hundre";
+
+        if(tensAndOnes == 0) {
+            return first + " hundre";
         }
         else {
-            return numberToText(hundredPlace) + " hundre og " + numberToText(tensAndOnes);
+            return first + " hundre og " + numberToText(tensAndOnes);
         }
     }
 
