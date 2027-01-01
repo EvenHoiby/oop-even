@@ -2,8 +2,10 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+        // Scanner asks for a number
         Scanner scanner = new Scanner(System.in);
 
+        System.out.print("Type a whole snumber: ");
         int userInput = scanner.nextInt();
 
         System.out.println(numberToText(userInput));
@@ -11,6 +13,7 @@ public class Main {
         scanner.close();
     }
 
+    // Checks how large the number is and runs the appropriate method for size
     public static String numberToText(int num) {
         if(num == 0) {
             return "null";
@@ -35,17 +38,20 @@ public class Main {
         }
     }
 
+    // Numbers 1 to 9
     public static String firstNums(int num) {
         String[] oneThroughNine = {"en", "to", "tre", "fire", "fem", "seks", "syv", "åtte", "ni"};
         return oneThroughNine[num - 1];
     }
 
+    // Numbers 10 to 19
     public static String secondNums(int num) {
         String[] tenThroughNineteen = {"ti", "elleve", "tolv", "tretten", "fjorten", "femten",
                 "seksten", "sytten", "atten", "nitten"};
         return tenThroughNineteen[num - 10];
     }
 
+    // Numbers 20 to 99
     public static String thirdNums(int num) {
         String[] tens = {"tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"};
         int tensPlace = num / 10;
@@ -61,6 +67,7 @@ public class Main {
         return first + second;
     }
 
+    // Numbers 99 to 999
     public static String hundreds(int num) {
         int hundredPlace = num / 100;
         int tensAndOnes = num % 100;
@@ -79,6 +86,7 @@ public class Main {
         }
     }
 
+    // Numbers 999 to 999,999
     public static String thousands(int num) {
         int thousandPlace = num / 1000;
         int hundredPlace = num % 1000;
