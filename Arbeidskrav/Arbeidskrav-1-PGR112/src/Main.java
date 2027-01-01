@@ -27,6 +27,9 @@ public class Main {
         else if(num < 1000) {
             return hundreds(num);
         }
+        else if(num < 1000000) {
+            return thousands(num);
+        }
         else {
             return "";
         }
@@ -60,12 +63,23 @@ public class Main {
 
     public static String hundreds(int num) {
         int hundredPlace = num / 100;
-        int tensAndOnes = num - (hundredPlace * 100);
+        int tensAndOnes = num % 100;
         if(tensAndOnes == 0) {
             return numberToText(hundredPlace) + " hundre";
         }
         else {
             return numberToText(hundredPlace) + " hundre og " + numberToText(tensAndOnes);
+        }
+    }
+
+    public static String thousands(int num) {
+        int thousandPlace = num / 1000;
+        int hundredPlace = num % 1000;
+        if(hundredPlace == 0) {
+            return numberToText(thousandPlace) + " tusen";
+        }
+        else {
+            return numberToText(thousandPlace) + " tusen " + numberToText(hundredPlace);
         }
     }
 }
