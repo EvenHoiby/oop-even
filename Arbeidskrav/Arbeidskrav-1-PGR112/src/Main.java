@@ -5,7 +5,7 @@ public class Main {
         // Scanner asks for a number
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Type a whole snumber: ");
+        System.out.print("Skriv ett helt tall: ");
         int userInput = scanner.nextInt();
 
         System.out.println(numberToText(userInput));
@@ -15,7 +15,10 @@ public class Main {
 
     // Checks how large the number is and runs the appropriate method for size
     public static String numberToText(int num) {
-        if(num == 0) {
+        if(num < 0) {
+            return "Nummeret er for lite";
+        }
+        else if(num == 0) {
             return "null";
         }
         else if(num < 10) {
@@ -33,8 +36,11 @@ public class Main {
         else if(num < 1000000) {
             return thousands(num);
         }
+        else if(num == 1000000) {
+            return "en million";
+        }
         else {
-            return "";
+            return "Nummeret er for stort";
         }
     }
 
@@ -92,6 +98,9 @@ public class Main {
         int hundredPlace = num % 1000;
         if(hundredPlace == 0) {
             return numberToText(thousandPlace) + " tusen";
+        }
+        else if(hundredPlace < 100) {
+            return numberToText(thousandPlace) + " tusen og " + numberToText(hundredPlace);
         }
         else {
             return numberToText(thousandPlace) + " tusen " + numberToText(hundredPlace);
